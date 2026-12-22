@@ -3,11 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vital signs and NEWS2 early-warning scores for clinical review.">
+  <meta name="description" content="Record patient vital signs and calculate NEWS2 scores with RDF/OWL data.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b3b32">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Medical Patient Monitor">
+  <meta property="og:description" content="Record patient vital signs and calculate NEWS2 scores with RDF/OWL data.">
+  <meta property="og:url" content="https://tarek-dev-coder.github.io/medical-patient-monitor/">
+  <meta property="og:image" content="https://tarek-dev-coder.github.io/medical-patient-monitor/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Medical Patient Monitor</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b3b32'/><path d='M14 7h4v9h9v4h-9v9h-4v-9H5v-4h9z' fill='%23e8f1ec'/></svg>">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <noscript>
@@ -26,7 +33,7 @@
       </div>
 
       <div class="toolbar">
-        <input id="search" type="search" placeholder="Search patients…" aria-label="Search patients">
+        <input id="search" type="search" placeholder="Search patients…" aria-label="Search patients" aria-keyshortcuts="/" title="Press / to search">
         <button id="addPatient" type="button">Add patient</button>
         <button id="exportPatients" type="button">Export</button>
         <button id="importPatients" type="button">Import</button>
@@ -60,6 +67,10 @@
       </p>
     </section>
   </main>
+
+  <footer>
+    <p>RDF/OWL data · NEWS2 scores · <a href="https://github.com/tarek-dev-coder/medical-patient-monitor">Source on GitHub</a></p>
+  </footer>
 
   <dialog id="patientDialog" aria-labelledby="dialogTitle">
     <form id="patientForm">
@@ -117,6 +128,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

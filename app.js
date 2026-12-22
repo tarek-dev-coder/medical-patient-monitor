@@ -369,6 +369,15 @@ search.addEventListener('input', () => {
   render();
 });
 
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (dialog.open) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  event.preventDefault();
+  search.focus();
+});
+
 document.querySelector('#exportPatients').addEventListener('click', () => {
   const payload = patients.map(({ id, name, age, vitals }) => ({ id, name, age, vitals }));
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

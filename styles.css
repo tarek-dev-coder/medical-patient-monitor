@@ -59,6 +59,24 @@ main {
   padding: 0 18px 48px;
 }
 
+footer {
+  max-width: 1200px;
+  margin: -24px auto 0;
+  padding: 0 18px 28px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+footer a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
 section {
   background: var(--surface);
   border: 1px solid var(--line);

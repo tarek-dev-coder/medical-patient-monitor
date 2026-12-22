@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="https://img.shields.io/badge/Live%20Demo-2EA44F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo"></a>
   <a href="https://www.w3.org/RDF/"><img src="https://img.shields.io/badge/RDF-2F4B7C?style=for-the-badge" alt="RDF"></a>
-  <a href="https://www.w3.org/2004/02/owl/"><img src="https://img.shields.io/badge/OWL-6B4FA1?style=for-the-badge" alt="OWL"></a>
+  <a href="https://www.w3.org/OWL/"><img src="https://img.shields.io/badge/OWL-6B4FA1?style=for-the-badge" alt="OWL"></a>
   <a href="https://pages.github.com"><img src="https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=F7DF1E" alt="GitHub Pages"></a>
 </p>
 
@@ -27,23 +27,34 @@
 
 <p align="center">
   <a href="#-about">✨ About</a> &nbsp;•&nbsp;
+  <a href="#-live-demo">🌐 Live Demo</a> &nbsp;•&nbsp;
   <a href="#-features">🚀 Features</a> &nbsp;•&nbsp;
   <a href="#-news2-score-levels">🧮 NEWS2 Scores</a> &nbsp;•&nbsp;
-  <a href="#-live-demo">🌐 Live Demo</a> &nbsp;•&nbsp;
-  <a href="#-run-locally">🏃 Run Locally</a> &nbsp;•&nbsp;
+  <a href="#-rdf-and-owl-model">🧬 RDF and OWL</a> &nbsp;•&nbsp;
+  <a href="#-quick-start">🏃 Quick Start</a> &nbsp;•&nbsp;
   <a href="#-add-a-patient-from-the-cli">💻 CLI</a> &nbsp;•&nbsp;
   <a href="#-how-it-works">🧭 How It Works</a>
 </p>
 
 <p align="center">
-  <img src="readme-scores.png" alt="Scores for six demo patients">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="readme-scores.png">
+    <source media="(prefers-color-scheme: light)" srcset="readme-scores-light.png">
+    <img src="readme-scores-light.png" alt="Scores for six demo patients">
+  </picture>
 </p>
 
 ## ✨ About
 
 **Medical Patient Monitor** is a web app for recording patient vital signs and calculating NEWS2 scores.
 
-Patient data is stored in RDF/Turtle files, checked with an OWL ontology, and shown in a simple dashboard.
+It keeps readings, NEWS2 scores, and the RDF/OWL knowledge base together in one simple page.
+
+## 🌐 Live Demo
+
+<p align="center">
+  <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="live-demo.svg" alt="Open Live Demo" width="360"></a>
+</p>
 
 ## 🚀 Features
 
@@ -53,7 +64,7 @@ Patient data is stored in RDF/Turtle files, checked with an OWL ontology, and sh
 | 📊 | **NEWS2 scores** | Uses the RCP chart, including SpO₂ scale 2, and shows the total, action, and which readings added points. |
 | 🧠 | **RDF/OWL data** | Patient data lives in `patients.ttl` and is checked against `ontology.ttl`. |
 | ✅ | **Validation** | The same rules are used in the CLI, build, form, import, and seed data. |
-| 🗂️ | **Patient actions** | Add, edit, delete, search, and reset patients. |
+| 🗂️ | **Patient actions** | Add, edit, delete, search (press `/`), and reset patients. |
 | 💾 | **Saved data** | Changes are saved in IndexedDB in the browser. |
 | 🔄 | **Backup** | Export and import patient data as JSON. |
 | ⚡ | **Terminal tool** | Add patients from the command line and rebuild `patients.json`. |
@@ -89,6 +100,53 @@ flowchart TD
 
 NEWS2 uses the Royal College of Physicians chart.[^1]
 
+## 🧬 RDF and OWL Model
+
+The ontology describes people, patients, symptoms, diseases, tests, medical history, risk levels, and treatments.
+
+```mermaid
+classDiagram
+    direction LR
+    class Patient {
+      +string name
+      +int age
+      +decimal temperature
+      +int heartRate
+      +int respiratoryRate
+      +int systolicBloodPressure
+      +int spo2
+      +int spo2Scale
+      +string consciousness
+      +boolean oxygen
+    }
+    Person <|-- Patient
+    Patient --> Symptom : hasSymptom
+    Patient --> Disease : hasDisease
+    Patient --> MedicalTest : hasTest
+    Patient --> MedicalHistory : hasMedicalHistory
+    Patient --> RiskLevel : hasRiskLevel
+    Disease --> Treatment : hasTreatment
+```
+
+<details>
+<summary>🧾 <strong>See an example patient record</strong></summary>
+
+```turtle
+:patient_amira a :Patient ;
+    rdfs:label "Amira" ;
+    :hasAge 24 ;
+    :hasTemperature 36.8 ;
+    :hasHeartRate 76 ;
+    :hasRespiratoryRate 18 ;
+    :hasSystolicBloodPressure 115 ;
+    :hasSpO2 97 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+```
+
+</details>
+
 ## 🧰 Tech Stack
 
 | Layer | Tools |
@@ -98,13 +156,7 @@ NEWS2 uses the Royal College of Physicians chart.[^1]
 | 🗃️ Browser storage | IndexedDB, JSON export and import |
 | 🚀 Hosting | GitHub Pages |
 
-## 🌐 Live Demo
-
-<p align="center">
-  <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="live-demo.svg" alt="Open Live Demo" width="360"></a>
-</p>
-
-## 🏃 Run Locally
+## 🏃 Quick Start
 
 ```bash
 # 1. Install Python packages
@@ -147,7 +199,11 @@ python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --
 ## 🧭 How It Works
 
 <p align="center">
-  <img src="architecture.png" alt="Architecture">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="architecture.png">
+    <source media="(prefers-color-scheme: light)" srcset="architecture-light.png">
+    <img src="architecture-light.png" alt="Architecture">
+  </picture>
 </p>
 
 1. 📥 `build.py` reads `ontology.ttl` and `patients.ttl`.
@@ -155,6 +211,22 @@ python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --
 3. 🧮 It calculates the NEWS2 score, action, and abnormal readings.
 4. 📦 It writes the data to `patients.json`.
 5. 🖥️ The web app loads the data and saves changes in IndexedDB.
+
+In the browser:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant App as app.js
+    participant Score as scoring.js
+    participant DB as IndexedDB
+    User->>App: Add or edit patient
+    App->>Score: Check readings and calculate NEWS2
+    Score-->>App: Score, action, abnormal readings
+    App->>DB: Save patient
+    App-->>User: Update dashboard
+```
 
 ## 📁 Files
 
@@ -167,9 +239,13 @@ python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --
 | 💻 `index.html`, `styles.css` | Page layout and styles |
 | 🧠 `scoring.js`, `app.js` | NEWS2 logic and web app code |
 | 📦 `patients.json` | Patient data for the web app |
-| 🖼️ `banner.png`, `readme-scores.png`, `architecture.png`, `live-demo.svg` | README images |
+| 🖼️ `banner.png`, `readme-scores.png`, `readme-scores-light.png`, `architecture.png`, `architecture-light.png`, `live-demo.svg` | README images |
 | 📋 `requirements.txt` | Python packages |
 | 📄 `README.md`, `LICENSE`, `.nojekyll` | Docs, license, and hosting file |
+
+## 🤝 Contributing
+
+Ideas and pull requests are welcome — open an issue or fork the repo on [GitHub](https://github.com/tarek-dev-coder/medical-patient-monitor).
 
 ## 📄 License
 
