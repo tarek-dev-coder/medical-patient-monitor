@@ -40,7 +40,10 @@
       </div>
 
       <div class="toolbar">
-        <input id="search" type="search" placeholder="Search patients…" aria-label="Search patients" aria-keyshortcuts="/" title="Press / to search">
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="Search patients…" aria-label="Search patients" aria-keyshortcuts="/" title="Press / to search">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
         <button id="addPatient" type="button">Add patient</button>
         <button id="exportPatients" type="button">Export</button>
         <button id="importPatients" type="button">Import</button>
@@ -82,6 +85,7 @@
   <dialog id="patientDialog" aria-labelledby="dialogTitle">
     <form id="patientForm">
       <h2 id="dialogTitle">Add patient</h2>
+      <p class="formHint">NEWS2 is calculated automatically from the vitals you enter.</p>
 
       <div class="form-grid">
         <label>Name

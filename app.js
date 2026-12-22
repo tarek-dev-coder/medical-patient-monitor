@@ -189,6 +189,7 @@ function patientRow(patient) {
   const abnormal = document.createElement('td');
   if (score.abnormal.length === 0) {
     abnormal.textContent = '—';
+    abnormal.className = 'empty-value';
   } else {
     for (const item of score.abnormal) {
       const badge = document.createElement('span');
@@ -216,6 +217,11 @@ function patientRow(patient) {
   del.setAttribute('aria-label', `Delete ${patient.name}`);
   actions.append(edit, del);
   row.append(actions);
+
+  const labels = ['Patient', 'Age', 'Vitals', 'NEWS2', 'Abnormal parameters', 'Actions'];
+  row.querySelectorAll('td').forEach((cell, index) => {
+    cell.dataset.label = labels[index];
+  });
 
   return row;
 }
