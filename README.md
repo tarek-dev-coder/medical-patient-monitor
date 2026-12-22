@@ -1,7 +1,7 @@
 <h1 align="center">🏥 Medical Patient Monitor</h1>
 
 <p align="center">
-  <em>Knowledge-driven vital-sign monitoring with NEWS2 early-warning scores</em>
+  <em>Record patient vital signs and calculate NEWS2 scores</em>
 </p>
 
 <p align="center">
@@ -26,32 +26,32 @@
   <img src="readme-scores.png" alt="Scores for six demo patients">
 </p>
 
-## ✨ Overview
+## ✨ About
 
-**Medical Patient Monitor** brings together an **OWL ontology**, **RDF/Turtle patient records**, and the **Royal College of Physicians NEWS2 early-warning chart** in one polished web app.
+Medical Patient Monitor is a web app for recording patient vital signs and calculating NEWS2 scores.
 
-Patient data is modeled as a knowledge base, validated against the ontology, scored for clinical risk, and presented in a clean dashboard with full patient management, search, backup, and restore tools.
+Patient data is stored in RDF/Turtle files, checked with an OWL ontology, and shown in a simple dashboard.
 
 ## 🚀 Features
 
-- 🩺 **Complete vital-sign tracking** — respiratory rate, SpO₂ and scale, systolic blood pressure, heart rate, consciousness, temperature, and oxygen use.
-- 📊 **Accurate NEWS2 scoring** — full RCP chart including SpO₂ scale 2, recommended action, abnormal-parameter breakdown, and severity colours.
-- 🧠 **RDF/OWL knowledge base** — patient facts live in `patients.ttl` and are validated against `ontology.ttl`.
-- ✅ **Consistent validation everywhere** — shared rules across the CLI, RDF build, web form, import, and seed data.
-- 🗂️ **Patient management** — add, edit, delete, search, and reset demo patients directly in the page.
-- 💾 **Persistent browser storage** — changes are saved automatically in IndexedDB.
-- 🔄 **Backup and restore** — export and import patient data as JSON.
-- ⚡ **CLI workflow** — add patients from the terminal and rebuild `patients.json` automatically.
-- 🎨 **Polished dashboard** — responsive dark interface with accessible controls, severity styling, and print support.
+- 🩺 **Vital signs** — record breathing rate, oxygen level and scale, blood pressure, heart rate, consciousness, temperature, and oxygen use.
+- 📊 **NEWS2 scores** — use the RCP chart, including SpO₂ scale 2, and show the total, action, and which readings added points.
+- 🧠 **RDF/OWL data** — patient data is in `patients.ttl` and checked against `ontology.ttl`.
+- ✅ **Validation** — the same rules are used in the CLI, build, form, import, and seed data.
+- 🗂️ **Patient actions** — add, edit, delete, search, and reset patients.
+- 💾 **Saved data** — changes are saved in IndexedDB in the browser.
+- 🔄 **Backup** — export and import patient data as JSON.
+- ⚡ **Terminal tool** — add patients from the command line and rebuild `patients.json`.
+- 🎨 **Simple design** — dark theme, accessible controls, score colours, and print styles.
 
 ## 🧰 Tech Stack
 
-- 🐍 **Python + rdflib** — ontology validation, NEWS2 engine, and build pipeline
-- 🌐 **RDF / OWL / Turtle** — knowledge representation and semantic validation
-- 🧮 **JavaScript ES modules** — shared scoring and validation logic
-- 🎨 **HTML5 + CSS3** — responsive monitoring dashboard
-- 🗃️ **IndexedDB** — browser-side patient storage
-- 🚀 **GitHub Pages** — live hosting
+- 🐍 Python + rdflib
+- 🌐 RDF / OWL / Turtle
+- 🧮 JavaScript modules
+- 🎨 HTML + CSS
+- 🗃️ IndexedDB
+- 🚀 GitHub Pages
 
 ## 🌐 Live Demo
 
@@ -73,12 +73,12 @@ Open <http://localhost:8000>.
 python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --spo2 97
 ```
 
-`add_patient.py` updates `patients.ttl` and rebuilds `patients.json` automatically.
+`add_patient.py` updates `patients.ttl` and rebuilds `patients.json`.
 
-- `--oxygen` marks supplemental oxygen use
-- `--spo2-scale 2` uses the 88–92% target range
+- `--oxygen` means the patient is on oxygen
+- `--spo2-scale 2` uses the 88–92% range
 - `--consciousness` accepts Alert, Confusion, Voice, Pain, or Unresponsive
-- `python3 build.py --check` verifies that `patients.json` is up to date
+- `python3 build.py --check` checks that `patients.json` is up to date
 
 ## 🏗️ How It Works
 
@@ -87,31 +87,29 @@ python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --
 </p>
 
 1. 📥 `build.py` reads `ontology.ttl` and `patients.ttl`.
-2. 🧠 It validates every patient record against the OWL ontology and clinical rules.
-3. 🧮 It computes the NEWS2 score, action, and abnormal parameters.
-4. 📦 It writes the processed data to `patients.json`.
-5. 🖥️ The web app loads the data, renders the dashboard, and stores edits in IndexedDB.
+2. 🧠 It checks the patient data against the ontology and rules.
+3. 🧮 It calculates the NEWS2 score, action, and abnormal readings.
+4. 📦 It writes the data to `patients.json`.
+5. 🖥️ The web app loads the data and saves changes in IndexedDB.
 
-## 📁 Project Structure
+## 📁 Files
 
-- 🧬 `ontology.ttl` — OWL vocabulary and clinical concepts
-- 🧾 `patients.ttl` — RDF/Turtle patient records
-- ⚙️ `build.py` — ontology validation, NEWS2 scoring, and JSON build
-- ⌨️ `add_patient.py` — validated patient creation from the terminal
-- 💻 `index.html`, `styles.css` — dashboard structure and styling
-- 🧠 `scoring.js`, `app.js` — shared NEWS2 logic and browser application
-- 📦 `patients.json` — processed patient data for the web app
-- 🖼️ `banner.png`, `readme-scores.png`, `architecture.png` — README visuals
-- 📋 `requirements.txt` — Python dependencies
-- 📄 `README.md`, `LICENSE`, `.nojekyll` — documentation, license, and hosting config
+- 🧬 `ontology.ttl` — OWL vocabulary and clinical terms
+- 🧾 `patients.ttl` — RDF/Turtle patient data
+- ⚙️ `build.py` — checks the data, calculates NEWS2, and writes JSON
+- ⌨️ `add_patient.py` — add a patient from the terminal
+- 💻 `index.html`, `styles.css` — page layout and styles
+- 🧠 `scoring.js`, `app.js` — NEWS2 logic and web app code
+- 📦 `patients.json` — patient data for the web app
+- 🖼️ `banner.png`, `readme-scores.png`, `architecture.png` — README images
+- 📋 `requirements.txt` — Python packages
+- 📄 `README.md`, `LICENSE`, `.nojekyll` — docs, license, and hosting file
 
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
 
 <h2 align="center">👤 Author</h2>
-
-<p align="center"><strong>Tarek Alliani</strong></p>
 
 <p align="center">
   <a href="https://github.com/tarek-dev-coder"><img src="https://img.shields.io/badge/Author-Tarek%20Alliani-2F4B7C?style=for-the-badge&logo=github&logoColor=F7DF1E" alt="Author-Tarek Alliani"></a>
