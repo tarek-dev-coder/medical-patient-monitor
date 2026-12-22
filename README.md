@@ -56,7 +56,7 @@ Patient data is stored in RDF/Turtle files, checked with an OWL ontology, and sh
 ## 🌐 Live Demo
 
 <p align="center">
-  <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="https://img.shields.io/badge/Live%20Demo-2EA44F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo"></a>
+  <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="live-demo.svg" alt="Open Live Demo" width="360"></a>
 </p>
 
 ## 🏃 Run Locally
@@ -103,7 +103,7 @@ python3 add_patient.py "Nadia" --age 29 --temp 36.6 --hr 72 --rr 16 --sbp 118 --
 - 💻 `index.html`, `styles.css` — page layout and styles
 - 🧠 `scoring.js`, `app.js` — NEWS2 logic and web app code
 - 📦 `patients.json` — patient data for the web app
-- 🖼️ `banner.png`, `readme-scores.png`, `architecture.png` — README images
+- 🖼️ `banner.png`, `readme-scores.png`, `architecture.png`, `live-demo.svg` — README images
 - 📋 `requirements.txt` — Python packages
 - 📄 `README.md`, `LICENSE`, `.nojekyll` — docs, license, and hosting file
 
