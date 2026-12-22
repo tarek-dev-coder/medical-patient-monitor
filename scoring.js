@@ -32,20 +32,18 @@ export function normalizeVitals(vitals, label = '') {
     throw new Error(`${label}Each patient needs vitals.`);
   }
   const temperature = validNumber(vitals.temperature, `${label}temperature`, ...LIMITS.temperature);
-  const heartRate = validNumber(vitals.heartRate, `${label}heartRate`, ...LIMITS.heartRate);
+  const heartRate = validNumber(vitals.heartRate, `${label}heartRate`, ...LIMITS.heartRate, true);
   const respiratoryRate = validNumber(
-    vitals.respiratoryRate, `${label}respiratoryRate`, ...LIMITS.respiratoryRate,
+    vitals.respiratoryRate, `${label}respiratoryRate`, ...LIMITS.respiratoryRate, true,
   );
   const systolicBloodPressure = validNumber(
     vitals.systolicBloodPressure,
     `${label}systolicBloodPressure`,
     ...LIMITS.systolicBloodPressure,
+    true,
   );
-  const spo2 = validNumber(vitals.spo2, `${label}spo2`, ...LIMITS.spo2);
-  const spo2Scale = Number(vitals.spo2Scale);
-  if (![1, 2].includes(spo2Scale)) {
-    throw new Error(`${label}SpO2 scale must be 1 or 2.`);
-  }
+  const spo2 = validNumber(vitals.spo2, `${label}spo2`, ...LIMITS.spo2, true);
+  const spo2Scale = validNumber(vitals.spo2Scale, `${label}SpO2 scale`, 1, 2, true);
   const consciousness = String(vitals.consciousness ?? '').trim();
   if (!CONSCIOUSNESS_VALUES.includes(consciousness)) {
     throw new Error(`${label}Choose a valid consciousness value.`);
@@ -89,8 +87,7 @@ export function scoreTemperature(value) {
   if (value <= 36.0) return 1;
   if (value <= 38.0) return 0;
   if (value <= 39.0) return 1;
-  if (value <= 40.0) return 2;
-  return 3;
+  return 2;
 }
 
 export function scoreRespiratoryRate(value) {

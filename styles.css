@@ -299,7 +299,7 @@ dialog h2 { margin: 0 0 16px; font-size: 20px; }
 }
 
 @media print {
-  .toolbar, .status, td:last-child, th:last-child { display: none; }
+  .toolbar, .status, footer, td:last-child, th:last-child { display: none; }
   body { background: #fff; color: #000; }
   section { box-shadow: none; border-color: #999; }
 }

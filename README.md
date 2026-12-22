@@ -66,6 +66,7 @@ It keeps readings, NEWS2 scores, and the RDF/OWL knowledge base together in one 
 | ✅ | **Validation** | The same rules are used in the CLI, build, form, import, and seed data. |
 | 🗂️ | **Patient actions** | Add, edit, delete, search (press `/`), and reset patients. |
 | 💾 | **Saved data** | Changes are saved in IndexedDB in the browser. |
+| 🔒 | **Local data** | Demo data is synthetic, and browser edits stay on your device. |
 | 🔄 | **Backup** | Export and import patient data as JSON. |
 | ⚡ | **Terminal tool** | Add patients from the command line and rebuild `patients.json`. |
 | 🎨 | **Simple design** | Dark theme, accessible controls, score colours, and print styles. |
@@ -99,6 +100,22 @@ flowchart TD
 ```
 
 NEWS2 uses the Royal College of Physicians chart.[^1]
+
+<details>
+<summary>📊 <strong>Show the NEWS2 scoring chart</strong></summary>
+
+| Reading | 3 | 2 | 1 | 0 | 1 | 2 | 3 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Breathing rate (/min) | ≤8 | | 9–11 | 12–20 | | 21–24 | ≥25 |
+| SpO₂ scale 1 (%) | ≤91 | 92–93 | 94–95 | ≥96 | | | |
+| SpO₂ scale 2 (%) | ≤83 | 84–85 | 86–87 | 88–92 or ≥93 on air | 93–94 on oxygen | 95–96 on oxygen | ≥97 on oxygen |
+| Systolic BP (mmHg) | ≤90 | 91–100 | 101–110 | 111–219 | | | ≥220 |
+| Heart rate (/min) | ≤40 | | 41–50 | 51–90 | 91–110 | 111–130 | ≥131 |
+| Consciousness | Confusion, Voice, Pain, Unresponsive | | | Alert | | | |
+| Temperature (°C) | ≤35.0 | | 35.1–36.0 | 36.1–38.0 | 38.1–39.0 | ≥39.1 | |
+| Oxygen | | On oxygen | | Room air | | | |
+
+</details>
 
 ## 🧬 RDF and OWL Model
 
@@ -259,4 +276,4 @@ MIT — see [LICENSE](LICENSE).
   <a href="mailto:tarek.alliani@univ-annaba.dz"><img src="https://img.shields.io/badge/Email-Contact-0078D4?style=for-the-badge&logo=gmail&logoColor=F7DF1E" alt="Email-Contact"></a>
 </p>
 
-[^1]: Royal College of Physicians. National Early Warning Score (NEWS) 2.
+[^1]: Royal College of Physicians. [National Early Warning Score (NEWS) 2](https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/).

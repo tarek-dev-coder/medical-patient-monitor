@@ -50,7 +50,10 @@ def name_of(graph, patient):
     label = graph.value(patient, RDFS.label)
     if label is None or not str(label).strip():
         raise ValueError(f"Patient '{local_name(patient)}' is missing rdfs:label.")
-    return str(label).strip()
+    name = str(label).strip()
+    if len(name) > 80:
+        raise ValueError(f"Patient name for '{local_name(patient)}' must be at most 80 characters.")
+    return name
 
 
 def check_model(ontology, data):
@@ -153,9 +156,7 @@ def _score_temperature(value):
         return 0
     if value <= 39.0:
         return 1
-    if value <= 40.0:
-        return 2
-    return 3
+    return 2
 
 
 def _score_respiratory_rate(value):
