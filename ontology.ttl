@@ -1,0 +1,139 @@
+@prefix : <http://example.org/medical#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:MedicalOntology a owl:Ontology .
+
+:Person a owl:Class .
+:Patient a owl:Class ; rdfs:subClassOf :Person .
+:Symptom a owl:Class .
+:Fever a owl:Class ; rdfs:subClassOf :Symptom .
+:Cough a owl:Class ; rdfs:subClassOf :Symptom .
+:RunnyNose a owl:Class ; rdfs:subClassOf :Symptom .
+:DifficultyBreathing a owl:Class ; rdfs:subClassOf :Symptom .
+:ChestPain a owl:Class ; rdfs:subClassOf :Symptom .
+
+:Disease a owl:Class .
+:BacterialInfection a owl:Class ; rdfs:subClassOf :Disease .
+:ViralInfection a owl:Class ; rdfs:subClassOf :Disease .
+:COVID19 a owl:Class ; rdfs:subClassOf :Disease .
+:Allergy a owl:Class ; rdfs:subClassOf :Disease .
+:Bacterial a owl:Class ; owl:equivalentClass :BacterialInfection .
+:Viral a owl:Class ; owl:equivalentClass :ViralInfection .
+
+:MedicalTest a owl:Class .
+:BacterialTest a owl:Class ; rdfs:subClassOf :MedicalTest .
+:COVIDTest a owl:Class ; rdfs:subClassOf :MedicalTest .
+:AllergyTest a owl:Class ; rdfs:subClassOf :MedicalTest .
+
+:MedicalHistory a owl:Class .
+:AllergyHistory a owl:Class ; rdfs:subClassOf :MedicalHistory .
+:HistoryAllergy a owl:Class ; owl:equivalentClass :AllergyHistory .
+
+:RiskLevel a owl:Class .
+:LowRisk a owl:Class ; rdfs:subClassOf :RiskLevel .
+:MediumRisk a owl:Class ; rdfs:subClassOf :RiskLevel .
+:HighRisk a owl:Class ; rdfs:subClassOf :RiskLevel .
+
+:Treatment a owl:Class .
+:Antibiotic a owl:Class ; rdfs:subClassOf :Treatment .
+:Antiviral a owl:Class ; rdfs:subClassOf :Treatment .
+:Antiallergic a owl:Class ; rdfs:subClassOf :Treatment .
+
+:hasSymptom a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :Symptom ; owl:inverseOf :isSymptomOf .
+:isSymptomOf a owl:ObjectProperty .
+:hasDisease a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :Disease ; owl:inverseOf :isDiseaseOf .
+:isDiseaseOf a owl:ObjectProperty .
+:hasTest a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :MedicalTest ; owl:inverseOf :isTestOf .
+:isTestOf a owl:ObjectProperty .
+:hasMedicalHistory a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :MedicalHistory ; owl:inverseOf :isMedicalHistoryOf .
+:isMedicalHistoryOf a owl:ObjectProperty .
+:hasRiskLevel a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :RiskLevel .
+:hasTreatment a owl:ObjectProperty ; rdfs:domain :Disease ; rdfs:range :Treatment ; owl:inverseOf :treatsDisease .
+:treatsDisease a owl:ObjectProperty .
+
+:hasAge a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasTemperature a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:decimal .
+
+# NEWS2 vital signs (early-warning scoring, not a diagnosis).
+:hasHeartRate a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasRespiratoryRate a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasSystolicBloodPressure a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasSpO2 a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasSpo2Scale a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:integer .
+:hasConsciousness a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:string .
+:isReceivingOxygen a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:boolean .
+
+# DEPRECATED from the earlier model: the app no longer uses these.
+:hasProbability a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:decimal .
+:hasRiskScore a owl:DatatypeProperty ; rdfs:domain :Patient ; rdfs:range xsd:decimal .
+:testPositive a owl:DatatypeProperty ; rdfs:domain :MedicalTest ; rdfs:range xsd:boolean .
+
+
+
+:TestBacPositive a owl:Class ; owl:equivalentClass :BacterialTestPositive .
+:TestAllPositive a owl:Class ; owl:equivalentClass :AllergyTestPositive .
+:BacterialTestPositive a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :BacterialTest [ a owl:Restriction ; owl:onProperty :testPositive ; owl:hasValue true ] ) ] .
+:AllergyTestPositive a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :AllergyTest [ a owl:Restriction ; owl:onProperty :testPositive ; owl:hasValue true ] ) ] .
+
+:BacterialPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Class ; owl:unionOf ( [ a owl:Restriction ; owl:onProperty :hasSymptom ; owl:someValuesFrom :Fever ] [ a owl:Restriction ; owl:onProperty :hasTest ; owl:someValuesFrom :BacterialTestPositive ] ) ] [ a owl:Class ; owl:complementOf :ViralPatient ] ) ] ; rdfs:subClassOf :Bacterial .
+:ViralPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Restriction ; owl:onProperty :hasSymptom ; owl:someValuesFrom :Cough ] [ a owl:Restriction ; owl:onProperty :hasSymptom ; owl:someValuesFrom :RunnyNose ] ) ] ; rdfs:subClassOf :Viral .
+:AllergyPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Class ; owl:unionOf ( [ a owl:Class ; owl:intersectionOf ( [ a owl:Restriction ; owl:onProperty :hasSymptom ; owl:someValuesFrom :RunnyNose ] [ a owl:Restriction ; owl:onProperty :hasMedicalHistory ; owl:someValuesFrom :HistoryAllergy ] ) ] [ a owl:Restriction ; owl:onProperty :hasTest ; owl:someValuesFrom :AllergyTestPositive ] ) ] ) ] ; rdfs:subClassOf :Allergy .
+:Bacterial owl:disjointWith :Viral .
+
+:HighRiskPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Restriction ; owl:onProperty :hasRiskScore ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minExclusive "0.7"^^xsd:decimal ] ) ] ] ) ] .
+
+:AntibioticTreatment a :Antibiotic . :AntiviralTreatment a :Antiviral . :AllergyTreatment a :Antiallergic .
+:BacterialInfection :hasTreatment :AntibioticTreatment . :ViralInfection :hasTreatment :AntiviralTreatment . :Allergy :hasTreatment :AllergyTreatment . :COVID19 :hasTreatment :AntiviralTreatment .
+
+:LowRiskPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Restriction ; owl:onProperty :hasRiskScore ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:maxInclusive "0.3"^^xsd:decimal ] ) ] ] ) ] ; rdfs:subClassOf :LowRisk .
+:MediumRiskPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Restriction ; owl:onProperty :hasRiskScore ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minExclusive "0.3"^^xsd:decimal ] [ xsd:maxInclusive "0.7"^^xsd:decimal ] ) ] ] ) ] ; rdfs:subClassOf :MediumRisk .
+:HighRiskPatient rdfs:subClassOf :HighRisk .
+:HospitalizationPossiblePatient a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        :Patient
+        [ a owl:Restriction ; owl:onProperty :hasRiskScore ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minExclusive "0.3"^^xsd:decimal ] ) ] ]
+    ) ] ;
+    rdfs:subClassOf :Patient ;
+    rdfs:comment "Possible modality: hospitalization is possible for medium- or high-risk patients (risk score > 0.3)." .
+:HospitalizationNecessaryPatient a owl:Class ; owl:equivalentClass :HighRiskPatient ; rdfs:subClassOf :HospitalizationPossiblePatient ; rdfs:comment "Necessity approximated as OWL consequence of high risk." .
+:COVIDPatient a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient [ a owl:Restriction ; owl:onProperty :hasDisease ; owl:someValuesFrom :COVID19 ] ) ] .
+:ContagiousPatient a owl:Class ; owl:equivalentClass :COVIDPatient ; rdfs:comment "Explicit OWL exception: COVID-19 patient is contagious." .
+:NonContagiousPatient a owl:Class ; rdfs:subClassOf :Patient ; rdfs:comment "Default external conclusion: without known COVID-19, assume non-contagious." .
+
+:DiagnosisContext a owl:Class . :HospitalContext a owl:Class .
+:hasDiagnosisContext a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :DiagnosisContext .
+
+################################################
+# 18. PART 5 - MODAL LOGIC (NEW)
+# <> = Possible, [] = Necessary
+# Modal formulas:
+# <>SeriousIllness(x) := Fever(x) AND Temperature > 38.5 AND RiskScore > 0.3
+# <>Hospitalization(x) := MediumRisk(x) OR HighRisk(x)
+# []Hospitalization(x) := HighRisk(x) <=> hasRiskScore > 0.7
+# []Contagious(x) := COVIDPatient(x)
+################################################
+
+:SeriousIllness a owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:comment "Possible serious illness. Modal: <>SeriousIllness = it is possible the patient has a serious illness, not certain." .
+
+:SeriousIllnessPossiblePatient a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        :Patient
+        [ a owl:Restriction ; owl:onProperty :hasSymptom ; owl:someValuesFrom :Fever ]
+        [ a owl:Restriction ; owl:onProperty :hasTemperature ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minExclusive "38.5"^^xsd:decimal ] ) ] ]
+        [ a owl:Restriction ; owl:onProperty :hasRiskScore ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minExclusive "0.3"^^xsd:decimal ] ) ] ]
+    ) ] ;
+    rdfs:subClassOf :Patient ;
+    rdfs:comment "Possible serious illness: patient has fever, temperature > 38.5, and risk score > 0.3." .
+
+:ModalContext a owl:Class ;
+    rdfs:comment "Context: DiagnosisContext vs HospitalContext. Necessity depends on context." .
+
+:hasModalStatus a owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Dataset values: possible, necessary, possible_serious_illness." .

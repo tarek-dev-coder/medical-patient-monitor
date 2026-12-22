@@ -1,0 +1,78 @@
+@prefix : <http://example.org/medical#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic demo data. These vital signs are the inputs to NEWS2 (RCP).
+# No real patient data; this is not clinical evidence.
+
+:patient_amira a :Patient ;
+    rdfs:label "Amira" ;
+    :hasAge 24 ;
+    :hasTemperature 36.8 ;
+    :hasHeartRate 76 ;
+    :hasRespiratoryRate 18 ;
+    :hasSystolicBloodPressure 115 ;
+    :hasSpO2 97 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+
+:patient_folan a :Patient ;
+    rdfs:label "Folan" ;
+    :hasAge 30 ;
+    :hasTemperature 38.6 ;
+    :hasHeartRate 118 ;
+    :hasRespiratoryRate 22 ;
+    :hasSystolicBloodPressure 104 ;
+    :hasSpO2 94 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+
+:patient_lina a :Patient ;
+    rdfs:label "Lina" ;
+    :hasAge 30 ;
+    :hasTemperature 36.6 ;
+    :hasHeartRate 80 ;
+    :hasRespiratoryRate 16 ;
+    :hasSystolicBloodPressure 125 ;
+    :hasSpO2 98 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+
+:patient_nona a :Patient ;
+    rdfs:label "Nona" ;
+    :hasAge 67 ;
+    :hasTemperature 37.0 ;
+    :hasHeartRate 95 ;
+    :hasRespiratoryRate 20 ;
+    :hasSystolicBloodPressure 145 ;
+    :hasSpO2 93 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+
+:patient_samira a :Patient ;
+    rdfs:label "Samira" ;
+    :hasAge 45 ;
+    :hasTemperature 38.2 ;
+    :hasHeartRate 118 ;
+    :hasRespiratoryRate 26 ;
+    :hasSystolicBloodPressure 105 ;
+    :hasSpO2 92 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen false .
+
+:patient_yacine a :Patient ;
+    rdfs:label "Yacine" ;
+    :hasAge 55 ;
+    :hasTemperature 39.3 ;
+    :hasHeartRate 125 ;
+    :hasRespiratoryRate 28 ;
+    :hasSystolicBloodPressure 96 ;
+    :hasSpO2 94 ;
+    :hasSpo2Scale 1 ;
+    :hasConsciousness "Alert" ;
+    :isReceivingOxygen true .

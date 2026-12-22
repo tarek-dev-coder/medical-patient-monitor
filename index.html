@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vital signs and NEWS2 early-warning scores for clinical review.">
+  <meta name="theme-color" content="#0b3b32">
+  <title>Medical Patient Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b3b32'/><path d='M14 7h4v9h9v4h-9v9h-4v-9H5v-4h9z' fill='%23e8f1ec'/></svg>">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <noscript>
+    <p class="legend">This app needs JavaScript enabled to display and edit patients.</p>
+  </noscript>
+  <header>
+    <h1>Medical Patient Monitor</h1>
+    <p>Vital signs and NEWS2 scores. A screening tool for clinical review, not a diagnosis.</p>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Patients</h2>
+        <span id="count" class="count" aria-live="polite"></span>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search patients…" aria-label="Search patients">
+        <button id="addPatient" type="button">Add patient</button>
+        <button id="exportPatients" type="button">Export</button>
+        <button id="importPatients" type="button">Import</button>
+        <button id="resetPatients" type="button" class="danger">Reset</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Patient vital signs and NEWS2 scores</caption>
+          <thead>
+            <tr>
+              <th scope="col">Patient</th>
+              <th scope="col">Age</th>
+              <th scope="col">Vitals</th>
+              <th scope="col">NEWS2</th>
+              <th scope="col">Abnormal parameters</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientRows"></tbody>
+        </table>
+        <div id="empty" role="status" aria-live="polite">Loading…</div>
+      </div>
+
+      <p class="legend">
+        NEWS2 (Royal College of Physicians): 0–20. A total of 5 or more, or any single
+        parameter scoring 3, means urgent clinical review; follow local escalation policy.
+        The score does not diagnose any condition.
+      </p>
+    </section>
+  </main>
+
+  <dialog id="patientDialog" aria-labelledby="dialogTitle">
+    <form id="patientForm">
+      <h2 id="dialogTitle">Add patient</h2>
+
+      <div class="form-grid">
+        <label>Name
+          <input name="name" required maxlength="80" autocomplete="off">
+        </label>
+        <label>Age
+          <input name="age" type="number" min="0" max="130" step="1" required>
+        </label>
+        <label>Temperature °C
+          <input name="temperature" type="number" step="0.1" min="30" max="45" required>
+        </label>
+        <label>Heart rate /min
+          <input name="heartRate" type="number" min="20" max="300" required>
+        </label>
+        <label>Respiratory rate /min
+          <input name="respiratoryRate" type="number" min="1" max="100" required>
+        </label>
+        <label>Systolic BP mmHg
+          <input name="systolicBloodPressure" type="number" min="50" max="300" required>
+        </label>
+        <label>SpO2 %
+          <input name="spo2" type="number" min="50" max="100" required>
+        </label>
+        <label>SpO2 scale
+          <select name="spo2Scale">
+            <option value="1">1 (94–98%)</option>
+            <option value="2">2 (88–92%)</option>
+          </select>
+        </label>
+        <label>Consciousness
+          <select name="consciousness">
+            <option>Alert</option>
+            <option>Confusion</option>
+            <option>Voice</option>
+            <option>Pain</option>
+            <option>Unresponsive</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input name="oxygen" type="checkbox">
+          Receiving oxygen
+        </label>
+      </div>
+
+      <p id="formMessage" class="formMessage" role="alert"></p>
+
+      <div class="formActions">
+        <button id="cancelDialog" type="button">Cancel</button>
+        <button type="submit">Save patient</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "http://example.org/medical#patient_amira",
+    "name": "Amira",
+    "age": 24,
+    "vitals": {
+      "temperature": 36.8,
+      "heartRate": 76.0,
+      "respiratoryRate": 18.0,
+      "systolicBloodPressure": 115.0,
+      "spo2": 97.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": false
+    },
+    "news2": {
+      "total": 0,
+      "action": "Normal",
+      "abnormal": []
+    }
+  },
+  {
+    "id": "http://example.org/medical#patient_folan",
+    "name": "Folan",
+    "age": 30,
+    "vitals": {
+      "temperature": 38.6,
+      "heartRate": 118.0,
+      "respiratoryRate": 22.0,
+      "systolicBloodPressure": 104.0,
+      "spo2": 94.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": false
+    },
+    "news2": {
+      "total": 7,
+      "action": "Urgent clinical review",
+      "abnormal": [
+        {
+          "parameter": "Respiratory rate",
+          "score": 2,
+          "detail": "22/min"
+        },
+        {
+          "parameter": "SpO2",
+          "score": 1,
+          "detail": "94% (scale 1, air)"
+        },
+        {
+          "parameter": "Systolic BP",
+          "score": 1,
+          "detail": "104 mmHg"
+        },
+        {
+          "parameter": "Heart rate",
+          "score": 2,
+          "detail": "118/min"
+        },
+        {
+          "parameter": "Temperature",
+          "score": 1,
+          "detail": "38.6 °C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http://example.org/medical#patient_lina",
+    "name": "Lina",
+    "age": 30,
+    "vitals": {
+      "temperature": 36.6,
+      "heartRate": 80.0,
+      "respiratoryRate": 16.0,
+      "systolicBloodPressure": 125.0,
+      "spo2": 98.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": false
+    },
+    "news2": {
+      "total": 0,
+      "action": "Normal",
+      "abnormal": []
+    }
+  },
+  {
+    "id": "http://example.org/medical#patient_nona",
+    "name": "Nona",
+    "age": 67,
+    "vitals": {
+      "temperature": 37.0,
+      "heartRate": 95.0,
+      "respiratoryRate": 20.0,
+      "systolicBloodPressure": 145.0,
+      "spo2": 93.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": false
+    },
+    "news2": {
+      "total": 3,
+      "action": "Low score — monitor",
+      "abnormal": [
+        {
+          "parameter": "SpO2",
+          "score": 2,
+          "detail": "93% (scale 1, air)"
+        },
+        {
+          "parameter": "Heart rate",
+          "score": 1,
+          "detail": "95/min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http://example.org/medical#patient_samira",
+    "name": "Samira",
+    "age": 45,
+    "vitals": {
+      "temperature": 38.2,
+      "heartRate": 118.0,
+      "respiratoryRate": 26.0,
+      "systolicBloodPressure": 105.0,
+      "spo2": 92.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": false
+    },
+    "news2": {
+      "total": 9,
+      "action": "Urgent clinical review",
+      "abnormal": [
+        {
+          "parameter": "Respiratory rate",
+          "score": 3,
+          "detail": "26/min"
+        },
+        {
+          "parameter": "SpO2",
+          "score": 2,
+          "detail": "92% (scale 1, air)"
+        },
+        {
+          "parameter": "Systolic BP",
+          "score": 1,
+          "detail": "105 mmHg"
+        },
+        {
+          "parameter": "Heart rate",
+          "score": 2,
+          "detail": "118/min"
+        },
+        {
+          "parameter": "Temperature",
+          "score": 1,
+          "detail": "38.2 °C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http://example.org/medical#patient_yacine",
+    "name": "Yacine",
+    "age": 55,
+    "vitals": {
+      "temperature": 39.3,
+      "heartRate": 125.0,
+      "respiratoryRate": 28.0,
+      "systolicBloodPressure": 96.0,
+      "spo2": 94.0,
+      "spo2Scale": 1,
+      "consciousness": "Alert",
+      "oxygen": true
+    },
+    "news2": {
+      "total": 12,
+      "action": "Urgent clinical review",
+      "abnormal": [
+        {
+          "parameter": "Respiratory rate",
+          "score": 3,
+          "detail": "28/min"
+        },
+        {
+          "parameter": "SpO2",
+          "score": 1,
+          "detail": "94% (scale 1, oxygen)"
+        },
+        {
+          "parameter": "Systolic BP",
+          "score": 2,
+          "detail": "96 mmHg"
+        },
+        {
+          "parameter": "Heart rate",
+          "score": 2,
+          "detail": "125/min"
+        },
+        {
+          "parameter": "Temperature",
+          "score": 2,
+          "detail": "39.3 °C"
+        },
+        {
+          "parameter": "Oxygen",
+          "score": 2,
+          "detail": "oxygen"
+        }
+      ]
+    }
+  }
+]
