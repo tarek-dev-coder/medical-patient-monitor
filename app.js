@@ -136,6 +136,7 @@ function textCell(row, value) {
 
 function vitalsCell(vitals) {
   const cell = document.createElement('td');
+  cell.className = 'vitals';
   const lines = [
     `${vitals.temperature.toFixed(1)} °C`,
     `${vitals.heartRate.toFixed(0)} /min`,
@@ -154,6 +155,7 @@ function vitalsCell(vitals) {
 
 function news2Cell(score) {
   const cell = document.createElement('td');
+  cell.className = 'news2';
   const severity = score.action === 'Urgent clinical review'
     ? 'urgent'
     : score.action === 'Normal'
