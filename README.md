@@ -55,7 +55,9 @@ Patient data is stored in RDF/Turtle files, checked with an OWL ontology, and sh
 
 ## 🌐 Live Demo
 
-👉 **https://tarek-dev-coder.github.io/medical-patient-monitor/**
+<p align="center">
+  <a href="https://tarek-dev-coder.github.io/medical-patient-monitor/"><img src="https://img.shields.io/badge/Live%20Demo-2EA44F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo"></a>
+</p>
 
 ## 🏃 Run Locally
 
